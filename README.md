@@ -1,12 +1,14 @@
 # Clessidra
 
-A real-time granular sampler inspired by the hourglass, for the Synthux Simple Touch 2.
+A real-time granular sampler for stretching, freezing and slicing time, for the Synthux Simple Touch 2.
 
-<img src="touch.jpeg" width="300"/>
+<img src="faceplate/clessidra-faceplate.png" width="400"/>
+
+[Website](https://francescodimaggio.nl/clessidra/) • [Controls](https://francescodimaggio.nl/clessidra/controls/) • [Manual](https://francescodimaggio.nl/clessidra/clessidra-manual.pdf) • [YouTube](https://www.youtube.com/playlist?list=PLet_6OMIyPXI) • [Feedback](https://francescodimaggio.nl/clessidra/feedback/)
 
 ## Install
 
-Download the [binary](https://github.com/francesco-di-maggio/clessidra/releases/latest/download/clessidra.bin) and flash it with the [Daisy Seed web programmer](https://flash.daisy.audio/).
+Download the [latest firmware](https://github.com/francesco-di-maggio/clessidra/releases/latest/download/clessidra.bin) and flash it with the [Daisy Web Programmer](https://flash.daisy.audio/). No bootloader needed.
 
 ## Controls
 
@@ -29,8 +31,6 @@ Download the [binary](https://github.com/francesco-di-maggio/clessidra/releases/
 | P02 | Trigger: the loop from its start | |
 | P03–P09 | Slices: hold, firmer is louder | |
 
-[Manual (PDF)](https://francescodimaggio.nl/clessidra/clessidra-manual.pdf) · [Controls](https://francescodimaggio.nl/clessidra/controls/) · [Play in the browser](https://francescodimaggio.nl/clessidra/play/) · [Video](https://youtu.be/RqA2F2Bw7CE)
-
 ## Build
 
 Needs the [Daisy Toolchain](https://github.com/electro-smith/DaisyWiki/wiki/1.-Setting-Up-Your-Development-Environment).
@@ -47,9 +47,3 @@ Hold BOOT, press and release RESET, release BOOT, then:
 ```shell
 make program-dfu
 ```
-
-## License
-
-MIT
-
-The Simple Touch panel drawing on the website's Controls page is by Roey Tsemah, Synthux Academy, adapted by Fabio Bartali, used with permission and not under MIT. Its control positions follow Jon Waterschoot's [simple-touch-labels](https://github.com/jonwaterschoot/simple-touch-labels) (MIT).
