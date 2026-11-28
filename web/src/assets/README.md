@@ -1,0 +1,1 @@
+`simple-touch-panel.svg` is the Simple Touch panel drawing by Roey Tsemah, Synthux Academy, adapted by Fabio Bartali. Used with permission, not under this repository's MIT licence. Its control positions follow Jon Waterschoot's [simple-touch-labels](https://github.com/jonwaterschoot/simple-touch-labels) (MIT).
