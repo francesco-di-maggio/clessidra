@@ -152,11 +152,12 @@ a:hover .arrow { color: var(--ink); }
    faceplate on its top plate, each pad's name in gold capitals and its code
    dim. Pointed at, a pad or switch lights its shape, a knob or fader rings. */
 svg.touch { display: block; width: 100%; height: auto; max-height: calc(100dvh - 120px); margin: 0 auto; }
-.touch .ctl { cursor: pointer; outline: none; }
+.touch, .touch .ctl { outline: none; }
+.touch .ctl { cursor: pointer; }
 .touch .hit { fill: transparent; }
 .touch .ring { fill: none; stroke: transparent; stroke-width: 4; }
 /* A pad's or switch's own shape from the drawing, unseen until pointed at */
-.touch .shape { --pline: transparent; --psw: transparent; --pbg: transparent; opacity: 0.6; pointer-events: none; }
+.touch .shape { --pline: transparent; --psw: transparent; --pbg: transparent; --pstroke: 8px; opacity: 0.6; pointer-events: all; }
 .touch .ctl:hover .shape, .touch .ctl:focus-visible .shape, .touch .ctl.active .shape { --pline: var(--ink); --psw: var(--ink); --pswop: 1; }
 .touch .faceplate { pointer-events: none; }
 .touch .faceplate #mask path { fill: var(--surface); }

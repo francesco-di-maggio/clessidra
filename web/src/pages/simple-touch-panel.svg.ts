@@ -22,5 +22,8 @@ for (const [id, at] of SHAPES) {
   if (svg.split(at).length !== 2) throw new Error(`simple-touch-panel.svg: ${id} not found once`);
   svg = svg.replace(at, `id="shape-${id}" ${at}`);
 }
+// A pad is drawn as hatching: its stroke widens on the Controls page to fill
+// the gaps, so pointing anywhere on the pad finds it
+svg = svg.replace(/(id="shape-P[^>]*?stroke-width:)\.66px/g, "$1var(--pstroke,.66px)");
 
 export const GET = () => new Response(svg, { headers: { "Content-Type": "image/svg+xml" } });
