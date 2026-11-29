@@ -322,3 +322,5 @@ async function choose(kind: Input) {
 for (const b of inputs) b.addEventListener("click", () => (b.dataset.input === "file" ? file.click() : choose(b.dataset.input as Input)));
 file.addEventListener("change", () => file.files?.[0] && choose(file.files[0]));
 
+// Built: the instrument shows, whole
+document.querySelector(".instrument")?.classList.add("ready");

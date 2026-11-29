@@ -28,6 +28,11 @@ body.app main { flex: 1; min-height: 0; padding: 12px 0 16px; }
 .figure { font: 500 12px/16px var(--sans); font-variant-numeric: tabular-nums; }
 .figure.on { color: var(--accent); }
 
+/* Its controls appear once the script has built them, all at once */
+.instrument .tile > * { transition: opacity 0.2s ease; }
+.instrument:not(.ready) .tile > * { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .instrument .tile > * { transition: none; } }
+
 /* Source: start, the input, the browser's levels, on one line */
 .transport { grid-area: transport; display: flex; align-items: center; gap: 12px; padding: 0 var(--in); }
 /* Start as wide as Speed's column below: its hairline on the knobs' */
