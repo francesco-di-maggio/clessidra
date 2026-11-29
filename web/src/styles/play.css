@@ -143,8 +143,8 @@ html:has(.knob.dragging), html:has(.knob.dragging) * { cursor: ns-resize !import
 .functions .pad { background: var(--bg); }
 /* Started: Record ready, gold. Recording: solid gold */
 .instrument.running .pad.rec:not(.on) { color: var(--accent); border-color: var(--accent); }
-/* Shift held or locked: filled light, as a toggle that is on */
-.instrument.shifted .pad.shift, .instrument.shifted .pad.shift.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+/* Shift held or locked: filled tan, the colour of the second layer */
+.instrument.shifted .pad.shift, .instrument.shifted .pad.shift.on { background: var(--tan); border-color: var(--tan); color: var(--bg); }
 .pad.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) calc(30% + var(--pressure) * 70%), var(--bg)); color: var(--bg); }
 .pad.free { pointer-events: none; color: var(--dim); background: none; border-style: dashed; }
 
