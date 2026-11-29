@@ -2,9 +2,9 @@
 
 A real-time granular sampler for stretching, freezing and slicing time, for the Synthux Simple Touch 2.
 
-<img src="faceplate/clessidra-faceplate.png" alt="Clessidra faceplate" width="400"/>
+<img src="faceplate/clessidra-faceplate.png" width="400"/>
 
-[Website](https://francescodimaggio.nl/clessidra/) • [Controls](https://francescodimaggio.nl/clessidra/controls/) • [Manual](https://francescodimaggio.nl/clessidra/clessidra-manual.pdf) • [YouTube](https://www.youtube.com/playlist?list=PLet_6OMIyPXI) • [Feedback](https://francescodimaggio.nl/clessidra/feedback/)
+[Website](https://francescodimaggio.nl/clessidra/) • [Manual](https://francescodimaggio.nl/clessidra/clessidra-manual.pdf) • [YouTube](https://www.youtube.com/playlist?list=PLet_6OMIyPXI) • [Feedback](https://francescodimaggio.nl/clessidra/feedback/)
 
 ## Install
 
