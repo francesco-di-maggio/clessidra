@@ -30,7 +30,9 @@ p { margin: 0; }
 
 /* Header: the logo. Under it the pages, on a hairline, the current one
    on a gold rule. On Play the logo and the page's name, no pages. */
-header { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+/* The frame even: the logo as far from the top as the footer's text from
+   the bottom, 24 px */
+header { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-top: 12px; }
 .mark { display: flex; color: var(--accent); }
 .mark .logo { display: block; height: 21px; width: auto; }
 .crumb { display: flex; gap: 12px; color: var(--ink); }
@@ -42,7 +44,7 @@ nav a { flex: none; padding: 4px 0 10px; margin-bottom: -1px; text-decoration: n
 nav a:hover { color: var(--ink); }
 nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 @media (max-width: 480px) { nav { gap: 0 18px; } }
-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding: 16px 0 24px; border-top: 1px solid var(--line); }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding: 16px 0 18px; border-top: 1px solid var(--line); }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); }
 /* Links out underlined, in capitals as in sentences. The nav, the footer
@@ -60,7 +62,7 @@ footer .links a[aria-label="Email"] svg { height: 13.6px; }
 /* A page's title and line */
 .head { display: grid; gap: 4px; padding: 32px 0 24px; }
 /* A section: its name over what it holds. One hairline over it. */
-.sect { display: grid; gap: 12px; padding: 16px 0 24px; border-top: 1px solid var(--line); }
+.sect { display: grid; gap: 12px; padding: 16px 0 18px; border-top: 1px solid var(--line); }
 
 .prose p, p.prose { text-wrap: pretty; hyphens: auto; -webkit-hyphens: auto;
                     hyphenate-limit-chars: 6 3 2; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 2; }

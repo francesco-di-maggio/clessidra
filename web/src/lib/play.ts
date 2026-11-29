@@ -90,6 +90,7 @@ const FUNCTIONS: [string, string][] = [["P10", "Record"], ["P11", "Shift"], ["P0
 for (const [id, label] of FUNCTIONS) {
   const w = add(pad(byId(id), $("functions"), label, on));
   if (id === "P10") w.root.classList.add("rec");
+  if (id === "P11") w.root.classList.add("shift");
 }
 SLICE_PADS.forEach((index, i) => {
   const w = add(pad(padOf(index), $("slices"), `${i + 1}`, on));
