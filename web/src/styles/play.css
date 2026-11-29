@@ -135,18 +135,16 @@ html:has(.knob.dragging), html:has(.knob.dragging) * { cursor: ns-resize !import
 .pad-rows { display: grid; gap: 6px; padding: 12px; }
 .pad-row { display: grid; gap: 6px; }
 .functions { grid-template-columns: repeat(5, minmax(0, 1fr)); height: 32px; }
-.slices { grid-template-columns: repeat(7, minmax(0, 1fr)); height: 40px; }
+.slices { grid-template-columns: repeat(7, minmax(0, 1fr)); height: 32px; }
 .pad { display: grid; place-content: center; width: 100%; height: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink);
        font: 600 var(--text) var(--sans); letter-spacing: var(--track); text-transform: uppercase; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
 .pad .sub { display: none; }
 .pad:hover { border-color: var(--dim); }
 .functions .pad { background: var(--bg); }
-/* Record's name gold: the one gold not "on". Recording, solid gold. */
-.pad.rec { color: var(--accent); }
-/* Started: Record ready, a gold outline. Recording: solid gold */
-.instrument.running .pad.rec:not(.on) { border-color: var(--accent); }
-/* Shift held or locked: tan, the colour of every second function */
-.instrument.shifted .pad.shift, .instrument.shifted .pad.shift.on { background: var(--bg); border-color: var(--tan); color: var(--tan); }
+/* Started: Record ready, gold. Recording: solid gold */
+.instrument.running .pad.rec:not(.on) { color: var(--accent); border-color: var(--accent); }
+/* Shift held or locked: filled light, as a toggle that is on */
+.instrument.shifted .pad.shift, .instrument.shifted .pad.shift.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .pad.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) calc(30% + var(--pressure) * 70%), var(--bg)); color: var(--bg); }
 .pad.free { pointer-events: none; color: var(--dim); background: none; border-style: dashed; }
 
