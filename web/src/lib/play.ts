@@ -158,19 +158,18 @@ interface Touch {
 }
 const touches = new Map<number, Touch>(); // by pad index
 
-// Shift clicked with a mouse locks, clicked again lets go: a mouse cannot hold
-// it and turn a knob. Held by key or finger it is held, as on the board.
+// Shift clicked with a mouse locks: a mouse cannot hold it and turn a knob.
+// Locked, any Shift lets go, a click, the key or a finger. Otherwise held by
+// key or finger it is held, as on the board.
 let locked = false;
-let lockClick = false; // the click that locked or let go, its release ignored
-function lock(c: Control, down: boolean, e: { pointerType?: string }) {
-  if (c.index !== SHIFT_PAD || e.pointerType !== "mouse") return false;
-  if (!down) {
-    const was = lockClick;
-    lockClick = false;
-    return was;
-  }
-  lockClick = true;
+const swallowed = new Set<number | string>(); // presses that locked or let go, their release ignored
+function lock(c: Control, down: boolean, e: { pointerId?: number | string; pointerType?: string }) {
+  const who = e.pointerId ?? "key";
+  if (c.index !== SHIFT_PAD || who === "lock") return false;
+  if (!down) return swallowed.delete(who);
+  if (!locked && e.pointerType !== "mouse") return false;
   locked = !locked;
+  swallowed.add(who);
   press(c, locked, { pointerId: "lock" });
   return true;
 }
