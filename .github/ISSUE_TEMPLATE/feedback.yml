@@ -8,15 +8,15 @@ body:
     attributes:
       label: Played on
       options:
-        - Simple Touch 2
         - Browser
+        - Simple Touch 2
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Version
-      description: Firmware release, for example v0.3.0. Leave empty for the browser.
+      description: Firmware release. Leave empty for the browser.
   - type: textarea
     id: played
     attributes:
