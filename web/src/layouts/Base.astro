@@ -2,6 +2,10 @@
 import "@fontsource/barlow-semi-condensed/500.css";
 import "@fontsource/barlow-semi-condensed/600.css";
 import "@fontsource/barlow-semi-condensed/700.css";
+// The three weights preloaded, so the text paints in Barlow at once
+import font500 from "@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-500-normal.woff2?url";
+import font600 from "@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-600-normal.woff2?url";
+import font700 from "@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-700-normal.woff2?url";
 import "../styles/site.css";
 import { url } from "../lib/url";
 import { COLOUR, css, matrix } from "../lib/tokens";
@@ -46,6 +50,7 @@ const logo = matrix([..."CLESSIDRA"], "currentColor", 'class="logo" aria-hidden=
 <meta name="twitter:card" content="summary_large_image">
 <!-- Cloudflare Web Analytics: no cookies; one count per page. -->
 <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6e2758b8af12449988c12df6253593af"}'></script>
+{[font500, font600, font700].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
 <slot name="head" />
 </head>
 <body class={app ? "app" : undefined}>

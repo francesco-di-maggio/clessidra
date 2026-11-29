@@ -7,9 +7,12 @@
    line. Gold only for what is on. */
 body.app { height: 100dvh; min-height: 0; overflow: hidden; }
 body.app main { flex: 1; min-height: 0; padding: 12px 0 16px; }
-/* An instrument: the arrow over every control, as on a desktop app. Dragging,
-   the cursor shows the way the control moves, wherever it goes */
-.instrument button, .instrument .pad { cursor: default; }
+/* Cursors as on the web: the hand on what is pressed, arrows on what is
+   dragged, up and down for knobs and faders, across for Out. Dragging, the
+   arrows stay wherever the pointer goes */
+.instrument button, .instrument .pad { cursor: pointer; }
+.instrument .knob { cursor: ns-resize; }
+.instrument .gain .track { cursor: ew-resize; }
 /* Nothing selected by a drag: every control is played, none read as text */
 .instrument { user-select: none; -webkit-user-select: none; }
 
@@ -27,6 +30,11 @@ body.app main { flex: 1; min-height: 0; padding: 12px 0 16px; }
 .tile .label { line-height: var(--name); }
 .figure { font: 500 12px/16px var(--sans); font-variant-numeric: tabular-nums; }
 .figure.on { color: var(--accent); }
+
+/* Its controls appear once the script has built them, all at once */
+.instrument .tile > * { transition: opacity 0.2s ease; }
+.instrument:not(.ready) .tile > * { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .instrument .tile > * { transition: none; } }
 
 /* Source: start, the input, the browser's levels, on one line */
 .transport { grid-area: transport; display: flex; align-items: center; gap: 12px; padding: 0 var(--in); }
@@ -133,8 +141,10 @@ html:has(.knob.dragging), html:has(.knob.dragging) * { cursor: ns-resize !import
 .pad .sub { display: none; }
 .pad:hover { border-color: var(--dim); }
 .functions .pad { background: var(--bg); }
-/* Record's name gold: the one gold not "on". Recording, solid gold. */
-.pad.rec { color: var(--accent); }
+/* Started: Record ready, gold. Recording: solid gold */
+.instrument.running .pad.rec:not(.on) { color: var(--accent); border-color: var(--accent); }
+/* Shift held or locked: filled tan, the colour of the second layer */
+.instrument.shifted .pad.shift, .instrument.shifted .pad.shift.on { background: var(--tan); border-color: var(--tan); color: var(--bg); }
 .pad.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) calc(30% + var(--pressure) * 70%), var(--bg)); color: var(--bg); }
 .pad.free { pointer-events: none; color: var(--dim); background: none; border-style: dashed; }
 
