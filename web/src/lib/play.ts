@@ -90,6 +90,7 @@ const FUNCTIONS: [string, string][] = [["P10", "Record"], ["P11", "Shift"], ["P0
 for (const [id, label] of FUNCTIONS) {
   const w = add(pad(byId(id), $("functions"), label, on));
   if (id === "P10") w.root.classList.add("rec");
+  if (id === "P11") w.root.classList.add("shift");
 }
 SLICE_PADS.forEach((index, i) => {
   const w = add(pad(padOf(index), $("slices"), `${i + 1}`, on));
@@ -157,8 +158,25 @@ interface Touch {
 }
 const touches = new Map<number, Touch>(); // by pad index
 
+// Shift clicked with a mouse locks: a mouse cannot hold it and turn a knob.
+// Locked, any Shift lets go, a click, the key or a finger. Otherwise held by
+// key or finger it is held, as on the board.
+let locked = false;
+const swallowed = new Set<number | string>(); // presses that locked or let go, their release ignored
+function lock(c: Control, down: boolean, e: { pointerId?: number | string; pointerType?: string }) {
+  const who = e.pointerId ?? "key";
+  if (c.index !== SHIFT_PAD || who === "lock") return false;
+  if (!down) return swallowed.delete(who);
+  if (!locked && e.pointerType !== "mouse") return false;
+  locked = !locked;
+  swallowed.add(who);
+  press(c, locked, { pointerId: "lock" });
+  return true;
+}
+
 function press(c: Control, down: boolean, e: { pointerId?: number | string; pointerType?: string; pressure?: number }) {
   if (c.free) return;
+  if (lock(c, down, e)) return;
   const who = e.pointerId ?? "key";
   let t = touches.get(c.index);
   if (down) {
@@ -214,7 +232,7 @@ addEventListener("keyup", (e) => {
   if (index !== null) press(padOf(index), false, { pointerId: `key${index}` });
 });
 addEventListener("blur", () => {
-  for (const t of [...touches.values()]) for (const who of [...t.pointers]) press(t.c, false, { pointerId: who });
+  for (const t of [...touches.values()]) for (const who of [...t.pointers]) if (who !== "lock") press(t.c, false, { pointerId: who });
 });
 
 // P11 held: the knobs' twins, brought forward at once
@@ -303,6 +321,7 @@ start.addEventListener("click", async () => {
   if (!audio.running) light(0);
   start.textContent = audio.running ? "Pause" : "Start";
   start.classList.toggle("on", audio.running);
+  document.querySelector(".instrument")?.classList.toggle("running", audio.running);
 });
 
 async function choose(kind: Input) {
@@ -322,3 +341,5 @@ async function choose(kind: Input) {
 for (const b of inputs) b.addEventListener("click", () => (b.dataset.input === "file" ? file.click() : choose(b.dataset.input as Input)));
 file.addEventListener("change", () => file.files?.[0] && choose(file.files[0]));
 
+// Built: the instrument shows, whole
+document.querySelector(".instrument")?.classList.add("ready");

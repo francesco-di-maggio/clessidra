@@ -70,6 +70,7 @@ export function fall(canvas: HTMLCanvasElement) {
     grains = first ? kept(n) : Array.from({ length: n }, () => grain(Math.random() * H));
     first = false;
     draw();
+    canvas.classList.add("ready");
   }
 
   function draw() {
