@@ -158,8 +158,26 @@ interface Touch {
 }
 const touches = new Map<number, Touch>(); // by pad index
 
+// Shift clicked with a mouse locks, clicked again lets go: a mouse cannot hold
+// it and turn a knob. Held by key or finger it is held, as on the board.
+let locked = false;
+let lockClick = false; // the click that locked or let go, its release ignored
+function lock(c: Control, down: boolean, e: { pointerType?: string }) {
+  if (c.index !== SHIFT_PAD || e.pointerType !== "mouse") return false;
+  if (!down) {
+    const was = lockClick;
+    lockClick = false;
+    return was;
+  }
+  lockClick = true;
+  locked = !locked;
+  press(c, locked, { pointerId: "lock" });
+  return true;
+}
+
 function press(c: Control, down: boolean, e: { pointerId?: number | string; pointerType?: string; pressure?: number }) {
   if (c.free) return;
+  if (lock(c, down, e)) return;
   const who = e.pointerId ?? "key";
   let t = touches.get(c.index);
   if (down) {
@@ -215,7 +233,7 @@ addEventListener("keyup", (e) => {
   if (index !== null) press(padOf(index), false, { pointerId: `key${index}` });
 });
 addEventListener("blur", () => {
-  for (const t of [...touches.values()]) for (const who of [...t.pointers]) press(t.c, false, { pointerId: who });
+  for (const t of [...touches.values()]) for (const who of [...t.pointers]) if (who !== "lock") press(t.c, false, { pointerId: who });
 });
 
 // P11 held: the knobs' twins, brought forward at once
@@ -304,6 +322,7 @@ start.addEventListener("click", async () => {
   if (!audio.running) light(0);
   start.textContent = audio.running ? "Pause" : "Start";
   start.classList.toggle("on", audio.running);
+  document.querySelector(".instrument")?.classList.toggle("running", audio.running);
 });
 
 async function choose(kind: Input) {
