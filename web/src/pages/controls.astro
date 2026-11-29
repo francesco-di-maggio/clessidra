@@ -63,6 +63,11 @@ const help = Object.fromEntries(CONTROLS.filter((c) => !c.free).map((c) => [c.id
     show({ board: id, name: h?.name ?? "Free", does: h?.does ?? "No function yet.", shift: `Shift + ${id}`, twin: h?.twin ?? "", twinDoes: h?.twinDoes ?? "" });
   }
 
+  function rest() {
+    for (const g of panel.querySelectorAll(".ctl")) g.classList.remove("active");
+    show(resting);
+  }
+
   // Each layer as tall as its longest text, so pointing never moves the page
   // or the line between them
   function fit() {
@@ -75,8 +80,7 @@ const help = Object.fromEntries(CONTROLS.filter((c) => !c.free).map((c) => [c.id
       describe(id);
       tiles.forEach((t, i) => (tallest[i] = Math.max(tallest[i], t.offsetHeight)));
     }
-    for (const g of panel.querySelectorAll(".ctl")) g.classList.remove("active");
-    show(resting);
+    rest();
     tiles.forEach((t, i) => (t.style.minHeight = `${tallest[i]}px`));
     mapping.classList.remove("measuring");
   }
@@ -88,4 +92,9 @@ const help = Object.fromEntries(CONTROLS.filter((c) => !c.free).map((c) => [c.id
     g.addEventListener("pointerenter", () => describe(id));
     g.addEventListener("focus", () => describe(id));
   }
+  // Back to the notes when the pointer or focus leaves the board, or a tap
+  // lands outside it. A touch leaves on lifting, so only a hover counts.
+  panel.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && rest());
+  panel.addEventListener("focusout", (e) => !panel.contains(e.relatedTarget as Node) && rest());
+  addEventListener("pointerdown", (e) => !panel.contains(e.target as Node) && rest());
 </script>
