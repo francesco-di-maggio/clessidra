@@ -122,6 +122,10 @@ a:hover .arrow { color: var(--ink); }
 
 /* Dust: grains falling slowly behind every page */
 .dust { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+/* What a script draws fades in once drawn, rather than popping in */
+.dust, .clock { opacity: 0; transition: opacity 0.4s ease; }
+.dust.ready, .clock.ready { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .dust, .clock { transition: none; } }
 
 /* Home, on one screen: the line, the call, what it is, beside the minute
    as sand */
